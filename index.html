@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Harshu ❣️</title>
+<style>
+body {
+background-color: #000;
+margin: 0;
+height: 100vh;
+display: flex;
+align-items: center;
+justify-content: center;
+overflow: hidden;
+font-family: 'Arial', sans-serif;
+}
+
+.heart-container {
+position: relative;
+width: 300px;
+height: 300px;
+}
+
+/* The central message inside the heart */
+.center-text {
+position: absolute;
+top: 50%;
+left: 50%;
+transform: translate(-50%, -50%);
+color: #ea80b0;
+text-align: center;
+z-index: 100;
+width: 100%;
+pointer-events: none;
+}
+
+.center-text h1 {
+font-size: 1.2rem;
+text-shadow: 0 0 10px #ea80b0;
+margin: 0;
+}
+
+/* The rotating "I Love You" style from your image */
+.love-word {
+position: absolute;
+color: #ea80b0;
+font-size: 0.7rem;
+white-space: nowrap;
+text-shadow: 0 0 8px #fff;
+opacity: 0.8;
+animation: animate 3s ease-in-out infinite;
+}
+
+@keyframes animate {
+0%, 100% {
+transform: translateY(0) rotateZ(-20deg) scale(1);
+opacity: 0.6;
+}
+50% {
+transform: translateY(-10px) rotateZ(20deg) scale(1.1);
+opacity: 1;
+text-shadow: 0 0 15px #ea80b0;
+}
+}
+</style>
+</head>
+<body>
+
+<div class="heart-container" id="heart">
+<div class="center-text">
+<h1>Happy Rose Day<br>my Harshu ❣️💋</h1>
+</div>
+</div>
+
+<script>
+const heartContainer = document.getElementById('heart');
+const totalWords = 120; // How dense the heart looks
+
+for (let i = 0; i < totalWords; i++) {
+const word = document.createElement('div');
+word.className = 'love-word';
+word.innerText = 'I love you';
+
+// Heart math formula (Parametric)
+const angle = (i / totalWords) * Math.PI * 2;
+const x = 16 * Math.pow(Math.sin(angle), 3);
+const y = -(13 * Math.cos(angle) - 5 * Math.cos(2 * angle) - 2 * Math.cos(3 * angle) - Math.cos(4 * angle));
+
+// Positioning and rotation to look like the image
+const scale = 12; // Size of the heart
+word.style.left = `calc(50% + ${x * scale}px)`;
+word.style.top = `calc(50% + ${y * scale}px)`;
+
+// Stagger the animation so they don't all move at once
+word.style.animationDelay = `${i * 0.05}s`;
+
+// Random slight rotation for each word
+word.style.transform = `rotate(${Math.random() * 360}deg)`;
+
+heartContainer.appendChild(word);
+}
+</script>
+</body>
+</html>
